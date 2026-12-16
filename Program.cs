@@ -1,6 +1,7 @@
 using Api.Data;
 using Api.Features.Todos;
 using Microsoft.EntityFrameworkCore;
+using Api.Config.Extensions;
 
 DotNetEnv.Env.Load();
 
@@ -9,7 +10,7 @@ var builder = WebApplication.CreateBuilder(args);
 // Add services to the container.
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
-builder.Services.AddSwaggerGen();
+builder.Services.AddSwaggerDocsExtension(builder.Configuration);
 builder.Services.AddControllers();
 builder.Services.AddHttpClient();
 builder.Services.AddDbContext<AppDbContext>(options =>
@@ -23,13 +24,9 @@ builder.Services.AddScoped<TodoServiceInterface, TodoService>();
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.
-
-if (app.Environment.IsDevelopment())
-{
-    app.MapOpenApi();
-    app.UseSwagger();
-    app.UseSwaggerUI();
-}
+app.UseStaticFiles();
+app.MapOpenApi();
+app.UseSwaggerDocsExtension();
 
 app.UseHttpsRedirection();
 app.MapControllers();

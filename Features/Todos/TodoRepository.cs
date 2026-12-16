@@ -5,10 +5,8 @@ using Microsoft.EntityFrameworkCore;
 
 namespace Api.Features.Todos;
 
-public class TodoRepository(IHttpClientFactory httpClientFactory, AppDbContext appDbContext) : TodoRepositoryInterface
+public class TodoRepository(AppDbContext appDbContext) : TodoRepositoryInterface
 {
-    private const string Url = "https://jsonplaceholder.typicode.com/todos";
-    private readonly HttpClient _http = httpClientFactory.CreateClient();
     private readonly AppDbContext _ctx = appDbContext;
     public async Task<IEnumerable<Todo>> ListTodos(CancellationToken ct = default)
     {
